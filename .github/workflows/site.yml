@@ -2,18 +2,57 @@ name: Site
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: site
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      # Not `conclusion`, which says "success" even after a failure.
+      fetch: ${{ steps.fetch.outcome }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Fetch activity
+        id: fetch
+        continue-on-error: true
         run: node scripts/fetch-commits.ts
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deploy
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check the live site
+        run: node scripts/check-live.ts
+      - name: Fail if the activity fetch failed
+        if: needs.build.outputs.fetch != 'success'
+        run: |
+          echo "The site was published without the commit squares. See the Fetch activity step."
+          exit 1
