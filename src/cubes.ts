@@ -1,5 +1,7 @@
 type Vector = [x: number, y: number, z: number]
 type Point = [x: number, y: number]
+/** The box a cube is drawn in, in page pixels, and how far it has turned. The box is 1264 by 640 units. */
+export type Place = { x: number; y: number; width: number; turn: number }
 type Side = { normal: Vector; across: Vector; down: Vector }
 type Cube = {
   x: number
@@ -32,10 +34,13 @@ const sides: Side[] = [
 ]
 
 /** Where each side is cut into patches: narrow at the rounded edges, one wide patch between them. */
-const cuts = [-1]
-for (let i = 1; i <= 8; i++) cuts.push(-1 + (rounding * i) / 8)
-for (let i = 8; i > 0; i--) cuts.push(1 - (rounding * i) / 8)
-cuts.push(1)
+function cutSide(steps: number) {
+  const edge = Array.from({ length: steps + 1 }, (_, i) => 1 - (rounding * i) / steps)
+  return [...edge.map((cut) => -cut), ...edge.reverse()]
+}
+const fineCuts = cutSide(8)
+/** Few enough patches to draw 60 times a second. */
+const movingCuts = cutSide(3)
 
 const spirals = [0, 1, 2].map((arm) => {
   const radius = 0.43
@@ -113,7 +118,7 @@ function trace(context: CanvasRenderingContext2D, [first, ...rest]: Point[]) {
   for (const point of rest) context.lineTo(...point)
 }
 
-function drawSide(context: CanvasRenderingContext2D, cube: Cube, side: Side, turn: number) {
+function drawSide(context: CanvasRenderingContext2D, cube: Cube, side: Side, turn: number, cuts: number[]) {
   for (let i = 0; i < cuts.length - 1; i++) {
     for (let j = 0; j < cuts.length - 1; j++) {
       const middle = pointOnSide(side, (cuts[i] + cuts[i + 1]) / 2, (cuts[j] + cuts[j + 1]) / 2)
@@ -171,10 +176,21 @@ function drawCarving(context: CanvasRenderingContext2D, cube: Cube, side: Side, 
   }
 }
 
-export function drawCubes(context: CanvasRenderingContext2D, turn: number): void {
-  context.clearRect(0, 0, context.canvas.width, context.canvas.height)
-  for (const cube of cubes) {
-    for (const side of sides) drawSide(context, cube, side, turn)
+/** Draws the small cube in the first place and the large one in the second. */
+export function drawCubes(context: CanvasRenderingContext2D, places: Place[], fine: boolean): void {
+  const { canvas } = context
+  const width = Math.round(canvas.clientWidth * devicePixelRatio)
+  const height = Math.round(canvas.clientHeight * devicePixelRatio)
+  if (canvas.width !== width) canvas.width = width
+  if (canvas.height !== height) canvas.height = height
+  context.resetTransform()
+  context.clearRect(0, 0, width, height)
+
+  cubes.forEach((cube, i) => {
+    const { x, y, width, turn } = places[i]
+    const scale = (width / 1264) * devicePixelRatio
+    context.setTransform(scale, 0, 0, scale, x * devicePixelRatio, y * devicePixelRatio)
+    for (const side of sides) drawSide(context, cube, side, turn, fine ? fineCuts : movingCuts)
     for (const side of sides) drawCarving(context, cube, side, turn)
-  }
+  })
 }

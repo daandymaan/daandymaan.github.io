@@ -3,14 +3,12 @@ body{margin:0;background:#101010;color:#f2f2f2;font:400 1rem/1.75 'Roboto Mono',
 .page{max-width:1000px;margin:auto;padding:24px}
 a{color:inherit;text-underline-offset:4px}
 a:focus-visible{outline:2px solid #f2f2f2;outline-offset:2px}
-canvas{display:block;width:100%;height:auto;view-transition-name:cubes}
-/* Moves the cubes between their large place on Home and the corner. */
-::view-transition-group(cubes){animation-duration:.7s;animation-timing-function:cubic-bezier(.215,.61,.355,1)}
-/* No fade: the new cubes start at the old angle and turn as they move. Same time and easing as Cubes.tsx. */
-::view-transition-old(cubes){display:none}
-::view-transition-new(cubes){animation:none}
-/* The old page goes at once, so its text never overlaps the new text. */
-::view-transition-old(root){display:none}
+/* The canvas covers the top of the page, so the cubes can travel outside their own box. */
+.cubes{aspect-ratio:1264/640}
+canvas{position:absolute;z-index:2;top:0;left:0;width:100%;pointer-events:none}
+/* Hides new text until the cubes arrive. Cubes.tsx and main.tsx run the fades. */
+main{position:relative;display:flow-root}
+main::after{content:"";position:absolute;z-index:1;inset:0;background:#101010;opacity:0;pointer-events:none}
 h1{font-size:2.125rem;font-weight:500;line-height:1.25;margin:0}
 /* Takes focus after a page change, but is not something to press. */
 h1:focus{outline:none}
@@ -31,7 +29,7 @@ nav a:not(.logo):hover,nav a:not(.logo):focus-visible,nav [aria-current]{backgro
 
 /* Page heading */
 header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:24px 0 32px}
-header canvas{width:220px;flex:none}
+header .cubes{width:220px;flex:none}
 
 /* Home and Contact */
 .intro{margin-top:24px}
@@ -103,7 +101,7 @@ nav{flex-wrap:wrap;gap:0}
 nav .home{display:none}
 /* Long titles push the cubes to the next line. */
 header{flex-wrap:wrap;gap:16px}
-header canvas{width:120px}
+header .cubes{width:120px}
 .result{font-size:1.0625rem}
 .lead{flex-direction:column;align-items:start;gap:0}
 .lead img{width:280px;max-width:100%;height:auto}

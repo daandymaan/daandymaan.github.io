@@ -11,6 +11,18 @@ const readScript = (from: Document) => from.querySelector('script[type=module]')
 const root = hydrateRoot(document.getElementById('root')!, <App data={readData(document)} />)
 let visits = 0
 
+/** Leaves a copy of the old text in place for a moment while it fades. */
+function fadeOut(main: HTMLElement) {
+  const { top, left, width } = main.getBoundingClientRect()
+  const covered = Number(getComputedStyle(main, '::after').opacity)
+  const copy = main.cloneNode(true) as HTMLElement
+  copy.removeAttribute('id')
+  copy.inert = true
+  Object.assign(copy.style, { position: 'fixed', zIndex: 1, top: `${top}px`, left: `${left}px`, width: `${width}px` })
+  document.body.append(copy)
+  copy.animate([{ opacity: 1 - covered }, { opacity: 0 }], 140).onfinish = () => copy.remove()
+}
+
 // Loads the About photo early, so its description does not flash up first.
 new Image().src = '/profile.webp'
 
@@ -39,11 +51,8 @@ window.navigation?.addEventListener('navigate', (event) => {
           heading.tabIndex = -1
           heading.focus({ preventScroll: true })
         }
-        if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return show()
-        const transition = document.startViewTransition(show)
-        // The browser may skip the movement, for example in a hidden tab. The page still changes.
-        transition.ready.catch(() => {})
-        await transition.updateCallbackDone
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) fadeOut(document.getElementById('main')!)
+        show()
       } catch (error) {
         if (event.signal.aborted) throw error
         location.reload()
