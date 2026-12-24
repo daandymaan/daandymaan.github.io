@@ -92,7 +92,8 @@ tbody tr:hover .muted,tbody tr:focus-within .muted{color:#444}
 h1{font-size:1.625rem}
 nav{flex-wrap:wrap;gap:0}
 nav .home{display:none}
-header{flex-direction:column;align-items:start}
+/* Long titles push the cubes to the next line. */
+header{flex-wrap:wrap;gap:16px}
 header canvas{width:120px}
 .result{font-size:1.0625rem}
 .lead{flex-direction:column;align-items:start;gap:0}
