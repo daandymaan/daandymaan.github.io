@@ -172,8 +172,7 @@ function drawCarving(context: CanvasRenderingContext2D, cube: Cube, side: Side, 
 }
 
 export function drawCubes(context: CanvasRenderingContext2D, turn: number): void {
-  context.fillStyle = '#101010'
-  context.fillRect(0, 0, context.canvas.width, context.canvas.height)
+  context.clearRect(0, 0, context.canvas.width, context.canvas.height)
   for (const cube of cubes) {
     for (const side of sides) drawSide(context, cube, side, turn)
     for (const side of sides) drawCarving(context, cube, side, turn)
