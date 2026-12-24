@@ -11,6 +11,9 @@ const readScript = (from: Document) => from.querySelector('script[type=module]')
 const root = hydrateRoot(document.getElementById('root')!, <App data={readData(document)} />)
 let visits = 0
 
+// Loads the About photo early, so its description does not flash up first.
+new Image().src = '/profile.webp'
+
 // Swaps the content instead of loading a whole page, so the cubes can move and are never blank.
 // Browsers without the Navigation API load the page as usual.
 window.navigation?.addEventListener('navigate', (event) => {
