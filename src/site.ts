@@ -1,5 +1,5 @@
 export const site = {
-  url: 'https://daandymaan.github.io',
+  url: 'https://dansimons.dev',
   name: 'Dan Simons',
   tagline: 'Software Engineer, Entrepreneur and Problem Solver',
   location: 'Berlin, Germany',

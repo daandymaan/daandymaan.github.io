@@ -1,6 +1,6 @@
 # Dan Simons
 
-The source of [daandymaan.github.io](https://daandymaan.github.io), built with React and TypeScript and hosted on GitHub Pages.
+The source of [dansimons.dev](https://dansimons.dev), built with React and TypeScript and hosted on GitHub Pages.
 
 - `projects/` holds one Markdown file per project. See [how to add one](projects/README.md).
 - `src/site.ts` holds the name, links, email and the projects selected for the home page.
