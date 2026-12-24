@@ -3,8 +3,12 @@ body{margin:0;background:#101010;color:#f2f2f2;font:400 1rem/1.75 'Roboto Mono',
 .page{max-width:1000px;margin:auto;padding:24px}
 a{color:inherit;text-underline-offset:4px}
 a:focus-visible{outline:2px solid #f2f2f2;outline-offset:2px}
-canvas{display:block;width:100%;height:auto}
+canvas{display:block;width:100%;height:auto;view-transition-name:cubes}
+/* Moves the cubes between their large place on Home and the corner. */
+::view-transition-group(cubes){animation-duration:.6s;animation-timing-function:ease-in-out}
 h1{font-size:2.125rem;font-weight:500;line-height:1.25;margin:0}
+/* Takes focus after a page change, but is not something to press. */
+h1:focus{outline:none}
 h2{font-size:1.125rem;font-weight:500;margin:48px 0 8px}
 h3{font-size:1rem;font-weight:500;margin:0}
 p{margin:0 0 16px}
