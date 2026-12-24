@@ -3,7 +3,7 @@
 The source of [dansimons.dev](https://dansimons.dev), built with React and TypeScript and hosted on GitHub Pages.
 
 - `projects/` holds one Markdown file per project. See [how to add one](projects/README.md).
-- `src/site.ts` holds the name, links, email and the projects selected for the home page.
+- `src/site.ts` holds the name, links, email, visit counter code and the projects selected for the home page.
 
 ## Run it on your computer
 

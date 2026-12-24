@@ -25,6 +25,9 @@ function head({ path, title, description }: Route) {
     `<meta property="og:url" content="${escapeHtml(url)}" />`,
     `<link rel="canonical" href="${escapeHtml(url)}" />`,
     ...(path === '/404.html' ? ['<meta name="robots" content="noindex" />'] : []),
+    ...(site.goatcounter
+      ? [`<script data-goatcounter="https://${site.goatcounter}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`]
+      : []),
   ].join('\n    ')
 }
 

@@ -7,6 +7,8 @@ export const site = {
   github: 'https://github.com/daandymaan',
   /** The Contact page shows an email row once this is set. */
   email: '',
+  /** The GoatCounter site code, as in CODE.goatcounter.com. Visits are counted once this is set. */
+  goatcounter: 'daandymaan',
   intro:
     'I’m a software and DevOps engineer. I find out what the real problem is, then build something that fixes it. I spent six years at Ericsson and now build systems for small businesses.',
   /** Shown on Home, in this order. `slug` is the file name in projects/ without `.md`. */

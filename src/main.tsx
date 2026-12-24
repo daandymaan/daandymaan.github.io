@@ -5,6 +5,12 @@ import { flushSync } from 'react-dom'
 import { hydrateRoot } from 'react-dom/client'
 import { App } from './App.tsx'
 
+declare global {
+  interface Window {
+    goatcounter?: { count?: (visit: { path: string; referrer: string }) => void }
+  }
+}
+
 const readData = (from: Document) => JSON.parse(from.getElementById('data')!.textContent)
 const readScript = (from: Document) => from.querySelector('script[type=module]')!.getAttribute('src')
 
@@ -53,6 +59,9 @@ window.navigation?.addEventListener('navigate', (event) => {
         }
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) fadeOut(document.getElementById('main')!)
         show()
+        // The counter only sees full page loads. The path is given because the canonical link is not swapped,
+        // and the empty referrer stops the first page's source being counted again.
+        window.goatcounter?.count?.({ path: location.pathname, referrer: '' })
       } catch (error) {
         if (event.signal.aborted) throw error
         location.reload()
