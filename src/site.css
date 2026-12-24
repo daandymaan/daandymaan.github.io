@@ -33,6 +33,13 @@ header .cubes{width:220px;flex:none}
 
 /* Home and Contact */
 .intro{margin-top:24px}
+@media(min-width:760px){
+main>.cubes{float:right;width:47%;margin:16px 0 0 24px}
+.cubes+h1{padding-top:64px}
+.cubes~.intro{max-width:50%}
+.cubes~h2{clear:both}
+}
+.intro a{white-space:nowrap}
 .work,.links{list-style:none;padding:0;margin:0 0 24px;border-top:1px solid #3a3a3a}
 .work li,.links li{position:relative;margin:0;padding:16px 12px;border-bottom:1px solid #3a3a3a}
 .work p{margin:0;font-size:.875rem}
